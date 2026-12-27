@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://open.er-api.com; base-uri 'none'; form-action 'none'">
+
+    <meta name="description" content="Free currency converter by J3FFTECH with daily exchange rates for more than 160 currencies.">
+
+    <title>Currency Converter | J3FFTECH</title>
+
+    <link rel="canonical" href="https://converter.j3fftech.com/">
+    <link rel="icon" type="image/png" href="assets/images/icon.png">
+    <link rel="apple-touch-icon" href="assets/images/icon.png">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/theme.js"></script>
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <header class="topbar">
+
+            <a class="brand" href="./" aria-label="J3FFTECH Currency Converter">
+                <img src="assets/images/j3fftech-logo.webp"
+                    srcset="assets/images/j3fftech-logo.webp 680w, assets/images/j3fftech-logo-large.webp 1020w"
+                    sizes="(max-width: 560px) 170px, 260px" alt="" width="680" height="217" class="brand-logo">
+            </a>
+
+            <button class="icon-button" id="themeButton" type="button">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18z" class="filled" /></svg>
+            </button>
+
+        </header>
+
+        <main class="converter">
+
+            <h1>Currency <span class="accent">Converter</span></h1>
+
+            <section class="converter-card" aria-label="Convert">
+
+                <p class="rate" aria-live="polite" aria-atomic="true">
+                    <span id="currencyRateFrom" class="rate-from"></span>
+                    <span id="currencyRateTo" class="rate-to"></span>
+                </p>
+
+                <div class="conversion-rows">
+
+                    <div class="conversion-row">
+                        <input id="currencyValueFrom" type="text" inputmode="decimal" value="1000" maxlength="30"
+                            autocomplete="off" aria-label="From value" aria-describedby="currencyStatus">
+                        <div class="picker">
+                            <input id="currencyFrom" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                                aria-controls="currencyFromList" aria-label="From currency" autocomplete="off" spellcheck="false">
+                            <ul id="currencyFromList" class="picker-list" role="listbox" aria-label="Currencies" hidden></ul>
+                        </div>
+                    </div>
+
+                    <button class="key key-swap" id="swapCurrencies" type="button" aria-label="Swap currencies" title="Swap currencies">
+                        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4" /></svg>
+                    </button>
+
+                    <div class="conversion-row">
+                        <input id="currencyValueTo" type="text" inputmode="decimal" maxlength="30"
+                            autocomplete="off" aria-label="To value" aria-describedby="currencyStatus">
+                        <div class="picker">
+                            <input id="currencyTo" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                                aria-controls="currencyToList" aria-label="To currency" autocomplete="off" spellcheck="false">
+                            <ul id="currencyToList" class="picker-list" role="listbox" aria-label="Currencies" hidden></ul>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p id="currencyStatus" class="conversion-status" role="status"></p>
+
+                <div class="converter-actions">
+                    <button class="key" id="clearCurrency" type="button">Clear</button>
+                    <button class="key key-primary" id="copyCurrency" type="button">Copy result</button>
+                </div>
+
+                <p id="pickerStatus" class="visually-hidden" role="status"></p>
+                <p id="ratesStatus" class="converter-note" role="status"></p>
+                <p class="converter-note"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By Exchange Rate API<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                <p class="converter-note">Exchange rates are indicative. Actual bank and remittance rates may differ.</p>
+
+            </section>
+
+            <noscript><p class="converter-note is-warning">The converter needs JavaScript.</p></noscript>
+
+        </main>
+
+        <footer class="footer">
+            <p class="attribution">Developed by: <a href="https://www.j3fftech.com" target="_blank" rel="noopener noreferrer">J3FFTECH<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </footer>
+
+    </div>
+
+    <script src="assets/js/converter.js"></script>
+    <script src="assets/js/currency.js"></script>
+
+</body>
+
+</html>
