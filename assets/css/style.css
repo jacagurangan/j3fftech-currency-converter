@@ -449,17 +449,21 @@ button {
 ======================================== */
 
 .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
     margin: 35px 0 24px;
     padding-top: 18px;
 
     border-top: 1px solid var(--line);
 
     color: var(--muted);
-    text-align: center;
     font-size: 14px;
 }
 
-.attribution {
+.footer p {
     margin: 0;
 }
 
@@ -479,6 +483,11 @@ button {
 }
 
 @media (max-width: 560px) {
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
 
     .converter {
         margin-top: 18px;

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://open.er-api.com; base-uri 'none'; form-action 'none'">
+        content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; connect-src https://open.er-api.com https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
 
     <meta name="description" content="Free currency converter by J3FFTECH with daily exchange rates for more than 160 currencies.">
 
@@ -90,12 +90,15 @@
 
         <footer class="footer">
             <p class="attribution">Developed by: <a href="https://www.j3fftech.com" target="_blank" rel="noopener noreferrer">J3FFTECH<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            <p>© 2026 Currency Converter. All rights reserved.</p>
         </footer>
 
     </div>
 
     <script src="assets/js/converter.js"></script>
     <script src="assets/js/currency.js"></script>
+
+    <!-- Cloudflare Web Analytics --><script async type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a48a6aeb7bce4d05ba6cfaf7d5dcc7ce"}'></script><!-- End Cloudflare Web Analytics -->
 
 </body>
 
