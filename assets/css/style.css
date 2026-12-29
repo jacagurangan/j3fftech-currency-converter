@@ -12,6 +12,7 @@
     --surface-2: #17231b;
     --surface-3: #1d2c22;
     --line: #293a2f;
+    --control-line: #9aada0;
 
     --text: #edf5ef;
     --muted: #9aada0;
@@ -19,6 +20,7 @@
     --accent: #39d98a;
     --accent-dark: #123d29;
     --accent-fill: #39d98a;
+    --on-accent-fill: #062313;
 
     --danger: #ff7777;
     --shadow: 0 22px 60px rgba(0, 0, 0, .24);
@@ -27,20 +29,23 @@
 :root.light-theme {
     color-scheme: light;
 
-    --bg: #f2f6f3;
+    --bg: #eef3f0;
     --surface: #ffffff;
-    --surface-2: #f3f7f4;
+    --surface-2: #fafcfb;
     --surface-3: #ffffff;
-    --line: #d8e3db;
+    --line: #dde6e0;
+    --control-line: #7d8e84;
 
     --text: #17231b;
     --muted: #56665c;
 
     --accent: #0b7443;
-    --accent-dark: #dff5e9;
+    --accent-dark: #e3f4ea;
+    --accent-fill: #0b7443;
+    --on-accent-fill: #ffffff;
 
     --danger: #b92c2c;
-    --shadow: 0 18px 45px rgba(20, 50, 30, .08);
+    --shadow: 0 1px 3px rgba(20, 50, 30, .08), 0 16px 40px rgba(20, 50, 30, .09);
 }
 
 
@@ -111,21 +116,6 @@ button {
     border-bottom: 1px solid var(--line);
 }
 
-.brand-logo {
-    display: block;
-    width: 260px;
-    height: auto;
-}
-
-/* The logo is drawn for a dark background. */
-.light-theme .brand {
-    padding: 6px 10px;
-
-    border-radius: 12px;
-
-    background: #090e0b;
-}
-
 .icon-button {
     display: grid;
     place-items: center;
@@ -134,7 +124,7 @@ button {
     width: 44px;
     height: 44px;
 
-    border: 1px solid var(--muted);
+    border: 1px solid var(--control-line);
     border-radius: 12px;
 
     background: var(--surface);
@@ -159,24 +149,29 @@ button {
 ======================================== */
 
 .converter {
-    width: min(100%, 560px);
-    margin: 28px auto 0;
+    width: min(100%, 600px);
+    margin: clamp(28px, 8vh, 88px) auto 0;
     flex: 1;
 }
 
-h1 {
-    margin: 0 0 18px;
+.topbar h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 6vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.035em;
+}
 
-    font-size: clamp(28px, 6vw, 38px);
-    letter-spacing: -1px;
-    line-height: 1.15;
+.topbar h1 a {
+    color: inherit;
+    text-decoration: none;
 }
 
 .converter-card {
-    padding: 20px;
+    padding: 32px;
 
     border: 1px solid var(--line);
-    border-radius: 22px;
+    border-radius: 24px;
 
     background: var(--surface);
     box-shadow: var(--shadow);
@@ -194,22 +189,22 @@ h1 {
 }
 
 .rate-from {
-    color: var(--accent);
-    font-size: 17px;
-    font-weight: 600;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 500;
 }
 
 .rate-to {
-    margin-top: 2px;
+    margin-top: 4px;
 
-    font-size: 30px;
-    font-weight: 750;
-    letter-spacing: -.5px;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -.02em;
     line-height: 1.25;
 }
 
 .conversion-rows {
-    margin-top: 16px;
+    margin-top: 24px;
 }
 
 /* A number and its unit form one row. */
@@ -217,36 +212,37 @@ h1 {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
 
-    border: 1px solid var(--muted);
-    border-radius: 13px;
+    border: 1px solid var(--control-line);
+    border-radius: 16px;
 
     background: var(--surface-2);
 }
 
 .conversion-row input {
     width: 100%;
-    min-height: 50px;
-    padding: 0 14px;
+    min-height: 62px;
+    padding: 0 18px;
 
     background: var(--surface-2);
     color: var(--text);
 
     border: 0;
-    border-radius: 12px;
+    border-radius: 15px;
 
     font: inherit;
-    font-size: 17px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 500;
     text-overflow: ellipsis;
 }
 
 .conversion-row > input {
-    font-size: 19px;
+    font-size: 24px;
+    font-weight: 700;
 }
 
 .conversion-row > :last-child {
     border-left: 1px solid var(--line);
-    border-radius: 0 12px 12px 0;
+    border-radius: 0 15px 15px 0;
 }
 
 .conversion-row input[aria-invalid="true"] {
@@ -258,7 +254,7 @@ h1 {
 }
 
 .conversion-row .picker input {
-    padding: 0 34px 0 48px;
+    padding: 0 38px 0 52px;
 }
 
 /* The arrow shows that the field opens a list. */
@@ -266,8 +262,8 @@ h1 {
     content: "";
 
     position: absolute;
-    right: 15px;
-    top: 19px;
+    right: 18px;
+    top: 25px;
 
     width: 7px;
     height: 7px;
@@ -290,7 +286,7 @@ h1 {
     padding: 4px;
     overflow-y: auto;
 
-    border: 1px solid var(--muted);
+    border: 1px solid var(--control-line);
     border-radius: 13px;
 
     background: var(--surface-3);
@@ -319,7 +315,7 @@ h1 {
 
 .picker-list li.active {
     background: var(--accent-fill);
-    color: #062313;
+    color: var(--on-accent-fill);
 }
 
 .picker-list .picker-empty {
@@ -329,9 +325,9 @@ h1 {
 }
 
 .key {
-    min-height: 46px;
+    min-height: 52px;
 
-    border: 1px solid var(--muted);
+    border: 1px solid var(--control-line);
     border-radius: 13px;
 
     background: var(--surface-2);
@@ -350,7 +346,7 @@ h1 {
 .key-primary {
     border-color: var(--accent-fill);
     background: var(--accent-fill);
-    color: #062313;
+    color: var(--on-accent-fill);
 }
 
 .key-primary:hover {
@@ -364,12 +360,17 @@ h1 {
 
     width: 44px;
     min-height: 44px;
-    margin: 6px auto;
+    margin: -10px auto;
+
+    /* The button joins the two rows. */
+    position: relative;
+    z-index: 1;
 
     color: var(--accent);
     background: var(--accent-dark);
 
     border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--surface);
 }
 
 .key-swap svg {
@@ -397,9 +398,12 @@ h1 {
 .converter-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 12px;
 
-    margin-top: 14px;
+    margin-top: 24px;
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid var(--line);
 }
 
 .key:disabled {
@@ -408,7 +412,7 @@ h1 {
 }
 
 .converter-note {
-    margin: 12px 0 0;
+    margin: 6px 0 0;
 
     color: var(--muted);
     font-size: 14px;
@@ -433,8 +437,8 @@ h1 {
 
 .picker > .flag {
     position: absolute;
-    left: 14px;
-    top: 16px;
+    left: 17px;
+    top: 22px;
 
     pointer-events: none;
 }
@@ -465,6 +469,10 @@ h1 {
     font-weight: 700;
 }
 
+.converter-note[role="status"] {
+    margin-top: 24px;
+}
+
 .converter-note.is-warning {
     color: var(--danger);
     font-weight: 700;
@@ -472,17 +480,25 @@ h1 {
 
 @media (max-width: 560px) {
 
-    .brand-logo {
-        width: 170px;
-    }
-
     .converter {
         margin-top: 18px;
     }
 
     .converter-card {
-        padding: 14px;
-        border-radius: 17px;
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .conversion-row input {
+        min-height: 54px;
+    }
+
+    .picker > .flag {
+        top: 18px;
+    }
+
+    .picker::after {
+        top: 21px;
     }
 
     .conversion-row {
@@ -492,11 +508,11 @@ h1 {
     .conversion-row > :last-child {
         border-top: 1px solid var(--line);
         border-left: 0;
-        border-radius: 0 0 12px 12px;
+        border-radius: 0 0 15px 15px;
     }
 
     .rate-to {
-        font-size: 25px;
+        font-size: 26px;
     }
 }
 
